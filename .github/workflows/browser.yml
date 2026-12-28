@@ -53,12 +53,13 @@ jobs:
       CMA_DB_USER: redmine
       CMA_DB_PASSWORD: redmine
       CMA_RUBY: ${{ matrix.ruby }}
+      REDMINE_BRANCH: ${{ matrix.redmine }}
 
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - name: Start ${{ matrix.db }}
-        run: ./.codex/start_database.sh ${{ matrix.db }}
+        run: ./.codex/start_database.sh "$CMA_DB"
 
       - name: Install client libraries
         run: |
@@ -66,7 +67,7 @@ jobs:
           sudo apt-get install -y build-essential libpq-dev default-libmysqlclient-dev rsync
 
       - name: Check out Redmine ${{ matrix.redmine }} and install the plugin
-        run: ./.codex/redmine_clone.sh ${{ matrix.redmine }}
+        run: ./.codex/redmine_clone.sh "$REDMINE_BRANCH"
 
       - uses: ruby/setup-ruby@7f797815d8adceb1c412e7abefdd1ab4abc47a5f # v1.335.0
         with:

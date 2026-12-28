@@ -59,7 +59,7 @@ jobs:
       # job failed when Docker Hub timed out on an image it was never going to
       # use. One job, one database.
       - name: Start ${{ matrix.db }}
-        run: ./.codex/start_database.sh ${{ matrix.db }}
+        run: ./.codex/start_database.sh "$CMA_DB"
 
       - name: Install client libraries
         run: |
