@@ -518,11 +518,15 @@ RSpec.describe 'Export (JSON)' do
   end
 
   describe 'the context menu' do
-    def menu(user, issue_ids)
+    def whole_menu(user, issue_ids)
       session = login(user)
       session.get '/issues/context_menu', :params => {:ids => issue_ids, :back_url => '/issues'}, :xhr => true
       expect(session.response.status).to eq(200)
-      session.response.body[%r{<a [^>]*href="/context_menu_actions/export[^"]*"[^>]*>.*?</a>}m]
+      session.response.body
+    end
+
+    def menu(user, issue_ids)
+      whole_menu(user, issue_ids)[%r{<a [^>]*href="/context_menu_actions/export[^"]*"[^>]*>.*?</a>}m]
     end
 
     it 'offers Export (JSON) as a plain download link for the selected issues' do
@@ -536,6 +540,19 @@ RSpec.describe 'Export (JSON)' do
       expect(link).not_to include('data-remote')
       expect(link).to include("#{I18n.t(:button_export)} (JSON)")
       expect(link).to include('#icon--download') if cma_sprite_icons?
+    end
+
+    it 'comes after the core items, wherever Add a note and Dates are' do
+      user = exporter([:view_issues, :add_issue_notes, :edit_issues])
+      issue = cma_issue(project: project)
+      %w[top bottom].each do |position|
+        cma_settings('enable_export_json' => '1', 'menu_position' => position)
+        body = whole_menu(user, [issue.id])
+        actions = ["/issues/#{issue.id}/edit", '/context_menu_actions/notes/new', '/context_menu_actions/dates/edit']
+        export = body.index('/context_menu_actions/export')
+
+        expect(actions.map { |path| body.index(path) }).to all(be < export)
+      end
     end
 
     it 'is not offered without export_issues_json' do

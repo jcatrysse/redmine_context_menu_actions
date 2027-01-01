@@ -16,6 +16,8 @@
   page only, an issue with a field hidden from the user is skipped.
 
 ### Changed
+* Export (JSON) is always after the core items of the context menu. Add a note and
+  Dates stay where the position setting says.
 * CI runs Redmine 7.0 (and trunk) on Ruby 4.0 instead of 3.4; the `.codex`
   scripts know Ruby 4.0 exists (`CMA_RUBY_MAX` 4.0).
 

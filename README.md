@@ -74,8 +74,8 @@ Right click one or more issues, choose **Add a note**.
 
 ![The list after a save](docs/screenshots/6.1/07-list-after-save.png)
 
-Add a note, Dates and Export (JSON) sit together, right above **Edit** by
-default; the settings can move them to the end of the menu.
+Add a note and Dates sit together, right above **Edit** by default; the settings
+can move them to the end of the menu. Export (JSON) is always after the core items.
 
 ### Add a note from Last notes
 
@@ -189,7 +189,7 @@ Administration, Plugins, Context Menu Actions, Configure.
 | Export (JSON) | **off** |
 | Issues export limit, for Export (JSON) | 100 (1 to 200) |
 | JSON export options: History, Files, Related issues, Subtasks, Watchers, Associated revisions | all on |
-| Position in the context menu, for Add a note, Dates and Export (JSON) | top (above Edit) |
+| Position in the context menu, for Add a note and Dates | top (above Edit) |
 
 The export options are the `include` values of the API: journals, attachments,
 relations, children, watchers and changesets. The limit keeps the request within

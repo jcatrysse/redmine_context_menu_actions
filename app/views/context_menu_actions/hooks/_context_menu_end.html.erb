@@ -1,3 +1,7 @@
 <% if RedmineContextMenuActions.menu_position == 'bottom' %>
-  <%= render :partial => 'context_menu_actions/hooks/menu_items', :locals => {:issues => issues, :back => (defined?(back) ? back : nil)} %>
+  <%= render :partial => 'context_menu_actions/hooks/menu_items', :locals => {:issues => issues} %>
+<% end %>
+<%# Export (JSON) is used less than Edit: always after the core items. %>
+<% if RedmineContextMenuActions.export_json_enabled? && RedmineContextMenuActions::Predicates.export_allowed?(issues) %>
+  <%= render :partial => 'context_menu_actions/export_menu_item', :locals => {:issues => issues, :back => (defined?(back) ? back : nil)} %>
 <% end %>
